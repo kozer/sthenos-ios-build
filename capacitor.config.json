@@ -1,0 +1,23 @@
+{
+  "appId": "app.sthenosfit.sthenos",
+  "appName": "Sthenos",
+  "webDir": "dist",
+  "backgroundColor": "#121110",
+  "server": {
+    "androidScheme": "https",
+    "iosScheme": "capacitor"
+  },
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#121110",
+    "preferredContentMode": "mobile"
+  },
+  "android": {
+    "backgroundColor": "#121110"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#e8743b"
+    }
+  }
+}
