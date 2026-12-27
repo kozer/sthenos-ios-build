@@ -1,0 +1,25 @@
+# Sthenos
+
+> Sthenos (sthenosfit.app) is a strength-training and nutrition app that links every set you lift with training-day and rest-day macros, smoothed bodyweight trends, and weekly coaching reviews. Lifting is free; coaching is Pro.
+
+Site: https://sthenosfit.app/
+Platforms: iPhone, Android, Web (one account across all devices)
+Languages: English and Greek (bilingual EU + Greek food search)
+
+## Overview
+
+- [Sthenos full overview (Markdown)](https://sthenosfit.app/sthenos.md): Complete guide to how Sthenos links training days to nutrition targets, Free vs Pro features, pricing (€119/year or €14.99/month with a 14-day free trial), offline gym logging, and FAQ.
+
+## Who Sthenos is for
+
+Lifters who want one quiet tool instead of paying for a gym log and a nutrition coaching app separately. Training days automatically carry higher carbs and calories; rest days adjust down while keeping protein steady so the weekly average always adds up—even when you move a workout day.
+
+## Free vs Pro
+
+- **Free forever:** Offline gym logging, rest timer, plate math, warm-ups, ready-made programs, exercise history, personal bests, "what to lift next" load guidance, weekly sets per muscle, muscle recovery view, EU + Greek food tracking with barcode scanner, water, supplements, Apple Health sync, and bodyweight trend tracking.
+- **Sthenos Pro (€119/year or €14.99/month, 14-day free trial):** Meals logged from a photo or plain sentence, AI training plans built for you, training blocks with easier-week (deload) advice and 1-tap apply, weekly coaching reviews with 1-tap calorie adjustments, meal plans that auto-refit around off-plan meals, AI Mediterranean/high-protein recipes, and vitamin/mineral coverage.
+
+## Questions
+
+- Does it work offline in the gym? Yes — sets, weights, and the rest timer work offline and sync when signal returns.
+- How does the trial work? 14 days free on Pro, then €119/year (€9.92/month) or €14.99/month. Cancel anytime in Settings in two taps and keep the Free version forever.
