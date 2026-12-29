@@ -1,6 +1,6 @@
 // Minimal, update-friendly PWA service worker with Web Push rest-timer alerts.
 // Never caches /api/ calls; uses network-first for HTML so deploys show immediately.
-const CACHE = 'tc-shell-v113'
+const CACHE = 'tc-shell-v114'
 
 self.addEventListener('install', () => {
   self.skipWaiting()
@@ -9,7 +9,7 @@ self.addEventListener('install', () => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k.startsWith('tc-shell-') && k !== CACHE).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   )
 })
@@ -32,7 +32,24 @@ self.addEventListener('fetch', event => {
           }
           return res
         })
-        .catch(() => caches.match(req).then(r => r || caches.match('/')))
+        .catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || caches.match('/', { ignoreSearch: true })))
+    )
+    return
+  }
+
+  // Network-first with cache fallback for static exercises.json catalog (standalone offline bundles)
+  if (url.pathname.endsWith('/exercises.json')) {
+    event.respondWith(
+      fetch(req)
+        .then(res => {
+          const ctype = (res.headers.get('content-type') || '').toLowerCase()
+          if (res.ok && !ctype.includes('text/html')) {
+            const copy = res.clone()
+            caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {})
+          }
+          return res
+        })
+        .catch(() => caches.match(req))
     )
     return
   }
@@ -41,7 +58,8 @@ self.addEventListener('fetch', event => {
   if (url.pathname.startsWith('/assets/') || /\.(png|svg|webmanifest|woff2?)$/i.test(url.pathname)) {
     event.respondWith(
       caches.match(req).then(cached => cached || fetch(req).then(res => {
-        if (res.ok) {
+        const ctype = (res.headers.get('content-type') || '').toLowerCase()
+        if (res.ok && !ctype.includes('text/html')) {
           const copy = res.clone()
           caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {})
         }
@@ -87,9 +105,10 @@ self.addEventListener('notificationclick', event => {
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
       for (const client of list) {
         if ('focus' in client) {
-          client.focus()
-          if ('navigate' in client && !client.url.includes('#gym')) client.navigate(targetUrl).catch(() => {})
-          return
+          return client.focus().then(focused => {
+            const c = focused || client
+            if ('navigate' in c && !c.url.includes('#gym')) return c.navigate(targetUrl).catch(() => {})
+          })
         }
       }
       if (self.clients.openWindow) return self.clients.openWindow(targetUrl)
