@@ -1,6 +1,6 @@
 // Minimal, update-friendly PWA service worker with Web Push rest-timer alerts.
 // Never caches /api/ calls; uses network-first for HTML so deploys show immediately.
-const CACHE = 'tc-shell-v120'
+const CACHE = 'tc-shell-v121'
 
 self.addEventListener('install', () => {
   self.skipWaiting()

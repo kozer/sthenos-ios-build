@@ -1,0 +1,1 @@
+import{n as e,t}from"./jsx-runtime-Wy9s6hX0.js";var n=e(),r=t(),i=(0,n.forwardRef)(function({onFile:e,ariaLabel:t=`Choose or take a photo`,disabled:n=!1,...i},a){return(0,r.jsx)(`input`,{ref:a,type:`file`,accept:`image/*`,className:`sr-only`,"aria-label":t,disabled:n,onChange:t=>{let n=t.target.files?.[0]||null;t.target.value=``,n&&e?.(n)},...i})});export{i as t};
