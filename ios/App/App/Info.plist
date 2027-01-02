@@ -56,6 +56,8 @@
 	<string>Sthenos uses the camera to scan food barcodes and photograph meals for AI nutrition logging.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Sthenos accesses your photo library when you upload a meal photo for AI nutrition logging.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Sthenos uses the microphone when you tap Voice to dictate meals or workout notes for AI transcription.</string>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<true/>
 </dict>
